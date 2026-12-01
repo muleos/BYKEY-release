@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | 包名 | `com.hmos.bykey` |
-| 当前版本 | v2.0.22（versionCode `2000022`） |
+| 当前版本 | v2.0.63（versionCode `2000063`） |
 | 最低系统 | HarmonyOS 6.1.1 (API 24) |
 
 > v1.5.0 起应用更名为 **BY KEY**，包名由 `com.hmos.BydNearkey` 改为 `com.hmos.bykey`。
@@ -60,7 +60,7 @@
 | `BYKEY-vX.Y.Z-unsigned.hap` | 单 HAP（侧载），未签名，需自签后安装 |
 | `BYKEY-vX.Y.Z-beta-unsigned.hap` / `.zip` | 邀测包（未签名），供对照；正式签名版走上面的邀测链接 |
 
-直接用最新的 [v1.8.17](../../releases/latest)。侧载只发 HAP；邀测 HAP 与 App Pack（zip）仅作存档对照，日常使用请用应用市场正式签名版。
+直接用最新的 [v2.0.63](../../releases/latest)。侧载只发 HAP；邀测 HAP 与 App Pack（zip）仅作存档对照，日常使用请用应用市场正式签名版。
 
 > 不想折腾签名的话，用上面的[华为应用市场邀测](#华为应用市场邀测推荐)链接装正式签名版。
 
@@ -68,7 +68,7 @@
 
 ```bash
 hdc list targets
-hdc install -r BYKEY-v1.8.17-unsigned.hap   # 未签名包，需先自行签名
+hdc install -r BYKEY-v2.0.63-unsigned.hap   # 未签名包，需先自行签名
 ```
 
 > 未签名包装到真机需设备已开启开发者模式；长期使用请用自己的证书重新签名。
@@ -86,3 +86,4 @@ hdc install -r BYKEY-v1.8.17-unsigned.hap   # 未签名包，需先自行签名
 
 个人开发者制作的**非官方**工具，与比亚迪（BYD）官方无关，仅供个人学习与自用。
 使用本工具产生的任何后果由使用者自行承担，请勿用于商业用途或二次分发。
+
