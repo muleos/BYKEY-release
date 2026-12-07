@@ -17,7 +17,7 @@
 | | |
 |---|---|
 | 包名 | `com.hmos.bykey` |
-| 当前版本 | v2.2.9（versionCode `2020405`） |
+| 当前版本 | v2.2.20（versionCode `2020416`） |
 | 最低系统 | HarmonyOS 6.1.1 (API 24) |
 
 > v1.5.0 起应用更名为 **BY KEY**，包名由 `com.hmos.BydNearkey` 改为 `com.hmos.bykey`。
@@ -72,7 +72,7 @@
 | `BYKEY-vX.Y.Z-unsigned.hap` | 单 HAP（侧载），未签名，需自签后安装 |
 | `BYKEY-vX.Y.Z-beta-unsigned.hap` / `.zip` | 邀测包（未签名），供对照；正式签名版走上面的邀测链接 |
 
-**建议所有侧载用户升级到最新的 [v2.2.9](../../releases/latest)。**侧载只发 HAP；邀测 HAP 与 App Pack（zip）仅作存档对照，日常使用请用应用市场正式签名版。
+**建议所有侧载用户升级到最新的 [v2.2.20](../../releases/latest)。**侧载只发 HAP；邀测 HAP 与 App Pack（zip）仅作存档对照，日常使用请用应用市场正式签名版。
 
 > 不想折腾签名的话，用上面的[华为应用市场邀测](#华为应用市场邀测推荐)链接装正式签名版。
 
@@ -80,7 +80,7 @@
 
 ```bash
 hdc list targets
-hdc install -r BYKEY-v2.2.9-unsigned.hap   # 未签名包，需先自行签名
+hdc install -r BYKEY-v2.2.20-unsigned.hap   # 未签名包，需先自行签名
 ```
 
 > 未签名包装到真机需设备已开启开发者模式；长期使用请用自己的证书重新签名。
