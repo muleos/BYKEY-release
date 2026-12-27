@@ -1,0 +1,21 @@
+name: release-v247
+on:
+  push:
+    paths:
+      - .github/workflows/release-247.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download assets
+        run: |
+          curl -L --fail --retry 3 -o /tmp/BYKEY-v2.4.7-unsigned.hap "https://aka.doubaocdn.com/s/UEJ4tuD5At"
+          curl -L --fail --retry 3 -o /tmp/body.md "https://aka.doubaocdn.com/s/84c4JYyGV2"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v2.4.7" "/tmp/BYKEY-v2.4.7-unsigned.hap" --title "BYKEY v2.4.7（侧载·2.3.94~2.4.7 汇总）" --notes-file /tmp/body.md --target main
