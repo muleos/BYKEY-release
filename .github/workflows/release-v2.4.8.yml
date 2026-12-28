@@ -1,0 +1,79 @@
+name: release-v2.4.8
+on:
+  push:
+    paths:
+      - .github/workflows/release-v2.4.8.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download side HAP
+        run: |
+          curl -L --fail --retry 3 -o /tmp/BYKEY-v2.4.8-unsigned.hap "https://aka.doubaocdn.com/s/9spzmZ2xgQ"
+          ls -l /tmp/BYKEY-v2.4.8-unsigned.hap
+          sha256sum /tmp/BYKEY-v2.4.8-unsigned.hap
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > /tmp/notes.md <<'EOF'
+          # BYKEY v2.4.8（侧载）
+
+          版本：**2.4.8 / 2020608** ｜ 包名：`com.hmos.bykey` ｜ 构建标记：`2026-12-28 08:28`
+
+          侧载全量包，支持直接覆盖安装。本版基于海豹 DM-i v2.4.7 侧载日志，修复冷启动锁态误判、车内误上锁，以及自动上锁后 5 分钟返回窗在行车中误解锁。
+
+          ## 本版修复
+
+          ### 1. 冷启动旧云快照误判「车端自行闭锁」
+
+          - 冷启动读到数小时前的旧「未锁」云快照后，首帧 0x3D 报四门闭锁会被误记成「车端自行闭锁 → 6 分钟防回开」，导致人走到车边被拦下。
+          - 现在首帧判跃迁要求旧「未锁」认知在 120 秒内且足够新鲜；陈旧云快照不再作为凭据，正常靠近解锁不再被误拦。
+
+          ### 2. 0x3D 已解锁后不再重复补发解锁指令
+
+          - 车端 0x3D 刚报四门解锁后的 10 秒内，自动解锁候选不再重复下发 0x05，避免把车端解锁记成一次多余的「自动解锁」。
+
+          ### 3. 车内量级保护：暂缓上锁但保留待上锁
+
+          - 旧逻辑在信号高于车内线未满 3 秒时直接放行，判离只有一次机会，3 秒门槛实际没有生效；手机留在车内（-76/-75dBm）时会被直接上锁。
+          - 现在信号仍在车内量级时暂缓本次自动上锁，并续期待上锁（不核销、不作废）；信号跌破车内线或确认远离后照常上锁，真正一直坐在车内仍保持拦截。
+
+          ### 4. 自动上锁 5 分钟返回窗增加「上锁后动过」否决
+
+          - 自动上锁后车辆开走 / 行驶过，即使中途停车清掉了行驶记忆，5 分钟返回窗也立即失效。
+          - 行车途中或停车等红灯时不再误触发自动解锁。
+
+          ### 5. 文案与文档同步
+
+          - 同步更新使用帮助、诊断导出、README 与代码注释，保持与当前实现一致。
+
+          ## 下载
+
+          | 文件 | 大小 | SHA256 |
+          |---|---:|---|
+          | `BYKEY-v2.4.8-unsigned.hap` | 8,374,654 字节 | `899A0C7985AFD80678D2FD4759457905B19843B56569F707A15DB924246D2B7A` |
+
+          ## 构建与校验
+
+          - 构建渠道：侧载 release
+          - 包名：`com.hmos.bykey`
+          - 版本：`2.4.8 / 2020608`
+          - 构建标记：`2026-12-28 08:28`
+          - 已通过 `check_channel.py` 校验：0 error，1 warning（HAP 条目数 92 对比历史基准 71 的提示）
+          - 未签名 HAP，需自行签名后安装
+          - 邀测版与上架版 2.4.8 同步修复，仅在本地分发
+
+          ## 反馈
+
+          有问题或建议请加 **QQ 群 974801085**。
+          EOF
+          gh release create v2.4.8 /tmp/BYKEY-v2.4.8-unsigned.hap \
+            --repo muleos/BYKEY-release \
+            --target main \
+            --title "BYKEY v2.4.8（侧载·锁态误判与车内误上锁/误解锁修复）" \
+            --notes-file /tmp/notes.md \
+            --latest
