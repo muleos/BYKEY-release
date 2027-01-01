@@ -1,0 +1,30 @@
+name: publish-v2.5.6
+
+on:
+  push:
+    paths:
+      - 'release-trigger/v2.5.6.json'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and verify HAP
+        run: |
+          curl -fL "https://aka.doubaocdn.com/s/n5ibCJIDJJ" -o BYKEY-v2.5.6-unsigned.hap
+          echo "195C1E57EF37B01A3A6929C295EE935381F3F3EF561726A9367E09426C1F6A81  BYKEY-v2.5.6-unsigned.hap" | sha256sum -c -
+          ls -l BYKEY-v2.5.6-unsigned.hap
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v2.5.6 --repo muleos/BYKEY-release >/dev/null 2>&1; then
+            echo "release v2.5.6 already exists"
+          else
+            gh release create v2.5.6 BYKEY-v2.5.6-unsigned.hap --repo muleos/BYKEY-release --title "BYKEY v2.5.6（侧载·接入轻启商店更新）" --notes-file release-trigger/v2.5.6.md --latest
+          fi
