@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Download and verify HAP
         run: |
-          curl -fL "https://aka.doubaocdn.com/s/Up4u76bR7k" -o BYKEY-v2.5.7-unsigned.hap
+          curl -fL --retry 3 --connect-timeout 30 --max-time 300 "https://litter.catbox.moe/l3aovl.hap" -o BYKEY-v2.5.7-unsigned.hap
           echo "DC106985C291EF103093AFC6257D2ACB9EE2CA54813E67DFAAC2BA414AC48739  BYKEY-v2.5.7-unsigned.hap" | sha256sum -c -
           ls -l BYKEY-v2.5.7-unsigned.hap
       - name: Create release
