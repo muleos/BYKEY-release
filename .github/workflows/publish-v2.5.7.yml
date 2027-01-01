@@ -1,0 +1,30 @@
+name: publish-v2.5.7
+
+on:
+  push:
+    paths:
+      - 'release-trigger/v2.5.7.json'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and verify HAP
+        run: |
+          curl -fL "https://aka.doubaocdn.com/s/Up4u76bR7k" -o BYKEY-v2.5.7-unsigned.hap
+          echo "DC106985C291EF103093AFC6257D2ACB9EE2CA54813E67DFAAC2BA414AC48739  BYKEY-v2.5.7-unsigned.hap" | sha256sum -c -
+          ls -l BYKEY-v2.5.7-unsigned.hap
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v2.5.7 --repo muleos/BYKEY-release >/dev/null 2>&1; then
+            echo "release v2.5.7 already exists"
+          else
+            gh release create v2.5.7 BYKEY-v2.5.7-unsigned.hap --repo muleos/BYKEY-release --title "BYKEY v2.5.7（侧载·MeoW 昵称验证码绑定）" --notes-file release-trigger/v2.5.7.md --latest
+          fi
